@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons for clean, Apple-like icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <!-- Background element for glassmorphism effect -->
+    <div class="background-mesh"></div>
+
+    <div class="app-container">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <div class="user-profile">
+                    <div class="avatar"></div>
+                    <div class="user-info">
+                        <span class="user-name">User</span>
+                        <span class="user-plan">Pro</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-group" id="main-nav">
+                    <a href="#" class="nav-item active" data-filter="today">
+                        <i data-lucide="sun"></i>
+                        <span>Today</span>
+                        <span class="badge" id="today-count">0</span>
+                    </a>
+                    <a href="#" class="nav-item" data-filter="upcoming">
+                        <i data-lucide="calendar"></i>
+                        <span>Upcoming</span>
+                    </a>
+                    <a href="#" class="nav-item" data-filter="flagged">
+                        <i data-lucide="flag"></i>
+                        <span>Flagged</span>
+                    </a>
+                    <a href="#" class="nav-item" data-filter="all">
+                        <i data-lucide="inbox"></i>
+                        <span>All</span>
+                    </a>
+                    <a href="#" class="nav-item" data-filter="trash">
+                        <i data-lucide="trash-2"></i>
+                        <span>Trash</span>
+                    </a>
+                </div>
+
+                <div class="nav-group lists-group" id="lists-nav">
+                    <h3 class="group-title">My Lists</h3>
+                    <!-- Lists will be injected by JS -->
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="add-list-btn">
+                    <i data-lucide="plus-circle"></i>
+                    <span>Add List</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content glass-panel">
+            <header class="main-header">
+                <div class="header-title">
+                    <h1 id="view-title">Today</h1>
+                    <span class="date" id="current-date"></span>
+                </div>
+                <div class="header-actions">
+                    <div class="dropdown-container">
+                        <button class="icon-btn" id="sort-btn" aria-label="More Options"><i data-lucide="more-horizontal"></i></button>
+                        <div class="dropdown-menu glass-panel" id="sort-menu">
+                            <button class="dropdown-item" data-sort="date">Sort by Date</button>
+                            <button class="dropdown-item" data-sort="name">Sort by Name</button>
+                            <button class="dropdown-item" data-sort="status">Sort by Status</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="task-input-container">
+                <i data-lucide="plus" class="add-icon"></i>
+                <input type="text" id="new-task-input" placeholder="Add a new task..." autocomplete="off">
+                <select id="task-priority-input" class="date-picker">
+                    <option value="none">Priority</option>
+                    <option value="low">🟡 Low</option>
+                    <option value="medium">🟠 Med</option>
+                    <option value="high">🔴 High</option>
+                </select>
+                <input type="date" id="task-date-input" class="date-picker">
+            </div>
+
+            <div class="tasks-container">
+                <div class="task-list" id="task-list">
+                    <!-- Tasks will be injected here by JS -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Panel (Widgets) -->
+        <aside class="right-panel glass-panel">
+            <!-- Theme Toggle Widget -->
+            <div class="widget focus-widget">
+                <div class="widget-header">
+                    <h3 id="theme-title">Liquid Light</h3>
+                    <i data-lucide="sun" id="theme-icon"></i>
+                </div>
+                <p id="theme-subtitle">Toggle dark theme</p>
+                <button class="toggle-btn" id="theme-toggle">
+                    <div class="toggle-circle"></div>
+                </button>
+            </div>
+
+            <!-- Daily Progress Widget (Apple Fitness Ring Style) -->
+            <div class="widget progress-widget">
+                <h3>Daily Progress</h3>
+                <div class="progress-ring-container">
+                    <svg class="progress-ring" width="120" height="120">
+                        <!-- Background circle -->
+                        <circle class="ring-bg" stroke-width="12" fill="transparent" r="50" cx="60" cy="60" />
+                        <!-- Progress circle -->
+                        <circle class="ring-progress" stroke-width="12" fill="transparent" r="50" cx="60" cy="60" stroke-linecap="round" />
+                    </svg>
+                    <div class="progress-text">
+                        <span id="progress-percentage">0%</span>
+                    </div>
+                </div>
+                <p class="progress-subtext"><span id="completed-count">0</span> of <span id="total-count">0</span> completed</p>
+            </div>
+
+            <!-- Productivity Insights Widget -->
+            <div class="widget insights-widget">
+                <h3>Insights</h3>
+                <div class="insight-stat">
+                    <div class="stat-icon" style="color: var(--apple-orange); background: rgba(255,149,0,0.1);">
+                        <i data-lucide="flame"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="streak-count">0 Days</span>
+                        <span class="stat-label">Current Streak</span>
+                    </div>
+                </div>
+                <div class="insight-stat">
+                    <div class="stat-icon" style="color: var(--apple-indigo); background: rgba(88,86,214,0.1);">
+                        <i data-lucide="check-circle-2"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="weekly-completed-count">0</span>
+                        <span class="stat-label">Completed this week</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Bottom Navigation for Mobile -->
+    <nav class="bottom-nav glass-panel">
+        <a href="#" class="bottom-nav-item active" data-filter="today">
+            <i data-lucide="sun"></i>
+            <span>Today</span>
+        </a>
+        <a href="#" class="bottom-nav-item" data-filter="upcoming">
+            <i data-lucide="calendar"></i>
+            <span>Sch</span>
+        </a>
+        <a href="#" class="bottom-nav-item" data-filter="all">
+            <i data-lucide="inbox"></i>
+            <span>All</span>
+        </a>
+        <a href="#" class="bottom-nav-item" data-filter="trash">
+            <i data-lucide="trash-2"></i>
+            <span>Trash</span>
+        </a>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>

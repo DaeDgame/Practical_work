@@ -1,0 +1,16 @@
+- [ ] Set up basic files (`index.html`, `style.css`, `script.js`)
+- [ ] Create HTML structure
+  - [ ] Sidebar
+  - [ ] Main content area (Today, Upcoming)
+  - [ ] Right widgets panel (Progress, Calendar, Focus)
+- [ ] Implement CSS (Apple/Vision Pro styling)
+  - [ ] CSS Variables (colors, spacing, shadows)
+  - [ ] Glassmorphism effects (`backdrop-filter`)
+  - [ ] Layout (Grid/Flexbox)
+  - [ ] Micro-animations and transitions
+- [ ] Implement JavaScript logic
+  - [ ] Task state and Local Storage
+  - [ ] Render tasks dynamically
+  - [ ] Add/Complete/Delete task functionality
+  - [ ] Update Progress Ring dynamically
+- [ ] Final polish and testing

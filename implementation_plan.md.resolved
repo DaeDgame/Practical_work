@@ -1,0 +1,51 @@
+# Premium Apple-Inspired To-Do List Application
+
+This plan outlines the technical approach to building the requested ultra-realistic, premium Apple-style To-Do List web application using vanilla HTML, CSS, and JavaScript.
+
+## User Review Required
+
+> [!IMPORTANT]
+> Please review this plan to ensure the visual direction and feature set match your expectations before we begin building.
+
+## Proposed Changes
+
+We will build this application from scratch using a modern, vanilla web stack (HTML5, CSS3, ES6+ JavaScript) to ensure absolute control over the styling, animations, and "glassmorphism" effects without the overhead of heavy frameworks. 
+
+### 1. Architecture & Files
+We will create three main files in the workspace directory (`c:\Users\Даня Горлач\OneDrive\Рабочий стол\ПрактичнеЗавдання`):
+#### [NEW] `index.html`
+- Semantic HTML structure.
+- Integration of a premium, clean icon set (e.g., Lucide Icons) that mimics Apple's SF Symbols.
+- Font imports (using system fonts `-apple-system, BlinkMacSystemFont` to perfectly match the OS/Apple aesthetic).
+
+#### [NEW] `style.css`
+- **Design System:** CSS variables for soft grays, pure whites, translucent colors, and spacing tokens.
+- **Glassmorphism:** Extensive use of `backdrop-filter: blur(20px)` and semi-transparent `rgba` backgrounds.
+- **Typography:** Precise kerning, line-heights, and weight variations mimicking Apple's typography guidelines.
+- **Layout:** CSS Grid and Flexbox for the Sidebar, Main Task View, and Right Widget Panel (Insights, Calendar, Progress Ring).
+- **Animations:** Smooth, 60fps micro-interactions on hover, click, and task completion.
+
+#### [NEW] `script.js`
+- **State Management:** Logic to handle tasks (Add, Complete, Delete).
+- **Local Storage:** Persistent saving and loading of tasks so data isn't lost on refresh.
+- **Progress Ring Logic:** Calculating daily task completion and dynamically animating the SVG dash-array of the progress ring widget.
+- **Dynamic Rendering:** Generating task DOM elements from the state array.
+
+### 2. Feature Breakdown
+- **Sidebar:** Navigation/categories (Today, Scheduled, All, Flagged).
+- **Main View:** "Today" and "Upcoming" sections with a prominent "Quick Add" input.
+- **Widgets (Right Panel):** 
+  - *Daily Progress Ring:* An Apple Fitness-inspired activity ring showing task completion percentage.
+  - *Mini Calendar:* A clean, minimalist visual representation of the current month.
+  - *Focus Mode / Insights:* A beautifully styled card showing basic productivity stats.
+
+## Verification Plan
+
+### Manual Verification
+1. I will write the code and test the layout responsiveness (desktop and mobile views).
+2. You will open `index.html` in your web browser (Safari or Chrome recommended for best backdrop-filter rendering).
+3. We will verify that:
+   - The UI matches the high-end Apple/Vision Pro aesthetic.
+   - Tasks can be added, toggled, and deleted.
+   - The progress ring updates dynamically.
+   - The data persists across page reloads (Local Storage).
